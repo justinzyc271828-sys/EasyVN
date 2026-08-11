@@ -1,0 +1,34 @@
+# ハミダシクリエイティブ (常轨脱离) — first game-level recipe, from a fully
+# documented real-world CrossOver crash case. Engine attribution is NOT
+# confirmed in the source, so this recipe matches by exe name only.
+id: game-hamidashi-creative
+kind: game
+title: ハミダシクリエイティブ(常轨脱离)
+match:
+  exe: hamidashi_cn.exe # 来源记录为汉化版主程序
+backend: wine
+wine:
+  arch: win64
+  windows: win10
+  locale: ja-JP
+  winetricks:
+    - quartz
+    - devenum
+    - cjkfonts
+  dll_overrides:
+    quartz: native,builtin
+    devenum: native,builtin
+saves:
+  - savedata
+hooks:
+  texthooker: lunahook
+known_issues:
+  - "启动播放 OP(WVC1 视频 + WMA 音频)即崩溃 c0000005:需在 bottle 内安装原生 DirectShow Filters;该安装项在新版 CrossOver 中可能下架,替代方案是手动安装 LAV Filters (x86) 或 K-Lite Basic (x86),并将 quartz/devenum 设为 native,builtin"
+notes: >-
+  案例来源:汉化版在 CrossOver 24.0.7 / MacBook Air M1 / macOS Sonoma 下的完整排障记录。
+  根因是 Wine 把 DirectShow 桥接到 macOS 的 GStreamer,而 macOS 无 WVC1/WMA 解码器,
+  且 arm64 系统插件无法服务 32 位 Windows 程序。系统级安装 GStreamer 插件无效,
+  必须在 bottle 内部补齐原生解码器 DLL。
+sources:
+  - https://www.lapis.cafe/posts/technicaltutorials/crossover-hamidashi-debug/
+status: community-reported

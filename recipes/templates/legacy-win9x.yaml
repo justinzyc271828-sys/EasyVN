@@ -1,0 +1,19 @@
+# Legacy template for Win95/98/XP-era titles (including 16-bit installers).
+# Not auto-matched: the user picks this template manually for very old games.
+id: template-legacy-win9x
+kind: template
+title: Win95/98/XP 时代老作品(含 16 位安装程序)模板
+match: {}
+backend: utm-x86
+vm:
+  os: winxp-x86
+  ram_mb: 512
+known_issues:
+  - "QEMU 在 Apple Silicon 上模拟 x86 只有解释执行级别的性能,2D AVG 可用,动态演出多的作品需实测"
+notes: >-
+  2000 年前后的作品常带 16 位安装程序,64 位 Windows 与现代 macOS 上的 Wine 均无法运行。
+  用 UTM(QEMU)在 Apple Silicon 上模拟 x86、安装 Windows XP/98 是现实兜底;
+  音频建议选 AC97 兼容设备。此路线同时天然规避新系统的 locale 与 DRM 问题。
+sources:
+  - https://docs.getutm.app/
+status: untested

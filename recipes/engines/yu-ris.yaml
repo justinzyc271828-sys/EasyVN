@@ -1,0 +1,23 @@
+# YU-RIS generic engine recipe.
+# Detection signature: *.ybn script packs.
+id: engine-yu-ris
+kind: engine
+title: YU-RIS 通用
+match:
+  engine: yu-ris
+backend: wine
+wine:
+  arch: win64
+  windows: win10
+  locale: ja-JP
+  winetricks:
+    - cjkfonts
+saves:
+  - savedata
+hooks:
+  texthooker: lunahook
+known_issues:
+  - "YU-RIS 对系统 locale 敏感,非日区常见乱码或拒启动;32 位老作在 WoW64 下表现待实测"
+notes: YU-RIS 多见于 2005–2015 年间的商业作品,以 32 位为主。
+sources: []
+status: untested

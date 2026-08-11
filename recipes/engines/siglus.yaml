@@ -1,0 +1,27 @@
+# SiglusEngine (VisualArt's newer line) generic engine recipe.
+# Detection signature: SiglusEngine.exe, or *.pck packs (weaker).
+id: engine-siglus
+kind: engine
+title: SiglusEngine(VisualArt's 新系)通用
+match:
+  engine: siglus
+backend: wine
+wine:
+  arch: win64
+  windows: win10
+  locale: ja-JP
+  winetricks:
+    - quartz
+    - devenum
+    - cjkfonts
+  dll_overrides:
+    quartz: native,builtin
+    devenum: native,builtin
+saves:
+  - savedata
+hooks:
+  texthooker: lunahook
+known_issues: []
+notes: 适配状况待打样实测,暂无公开案例记录。
+sources: []
+status: untested

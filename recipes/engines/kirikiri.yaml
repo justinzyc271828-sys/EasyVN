@@ -1,0 +1,32 @@
+# Kirikiri (吉里吉里2 / Kirikiri Z) generic engine recipe.
+# Detection signature: *.xp3 archives.
+id: engine-kirikiri
+kind: engine
+title: Kirikiri(吉里吉里2 / Kirikiri Z)通用
+match:
+  engine: kirikiri
+backend: wine
+wine:
+  arch: win64
+  windows: win10
+  locale: ja-JP
+  winetricks:
+    - quartz      # DirectShow 核心,OP/过场视频依赖
+    - devenum
+    - cjkfonts    # 日语字体兜底
+  dll_overrides:
+    quartz: native,builtin
+    devenum: native,builtin
+saves:
+  - savedata
+hooks:
+  texthooker: lunahook
+known_issues:
+  - "部分作品 OP 使用 WVC1/WMA 编码;Wine 桥接的 GStreamer 在 macOS 上缺解码器,需在 bottle 内安装原生 DirectShow Filters 或 LAV Filters (x86)"
+notes: >-
+  存量最大的 galgame 引擎之一。存在原生后端 krkrsdl2(Kirikiri Z 官方 SDL2 移植),
+  但其官方明确不支持运行未修改的商业游戏,仅作为备选;默认仍走 Wine。
+sources:
+  - https://krkrsdl2.github.io/krkrsdl2/en/
+  - https://www.lapis.cafe/posts/technicaltutorials/crossover-hamidashi-debug/
+status: untested

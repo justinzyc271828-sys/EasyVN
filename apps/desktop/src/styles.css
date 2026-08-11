@@ -1,0 +1,157 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #14151a;
+  color: #e6e6ea;
+}
+header {
+  padding: 14px 20px;
+  border-bottom: 1px solid #26272e;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+header h1 {
+  font-size: 18px;
+  margin: 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: calc(100vh - 53px);
+}
+aside {
+  border-right: 1px solid #26272e;
+  padding: 12px;
+  overflow-y: auto;
+}
+main {
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+button {
+  background: #2f6feb;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+button:disabled {
+  background: #3a3b42;
+  color: #9a9ba2;
+  cursor: not-allowed;
+}
+.game-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.game-list li {
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.game-list li.selected {
+  background: #22242c;
+}
+.game-list li:hover {
+  background: #1d1f26;
+}
+.game-list .name {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.game-list .rm {
+  color: #8a8b92;
+  background: none;
+  padding: 0 4px;
+}
+.path {
+  color: #8a8b92;
+  font-size: 12px;
+  word-break: break-all;
+}
+.muted {
+  color: #8a8b92;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.badge.game {
+  background: #1f6f43;
+}
+.badge.engine {
+  background: #2f6feb;
+}
+.badge.default {
+  background: #5a5b62;
+}
+.detections {
+  padding-left: 18px;
+}
+.detections li {
+  margin: 4px 0;
+}
+.conf {
+  margin: 0 8px;
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: #33343c;
+}
+.conf.high {
+  background: #1f6f43;
+}
+.conf.medium {
+  background: #8a6d1f;
+}
+.card {
+  background: #1c1d24;
+  border: 1px solid #2a2b33;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 8px 0;
+}
+.card h4 {
+  margin: 0 0 6px;
+}
+.card .meta {
+  font-size: 12px;
+  color: #9a9ba2;
+  margin: 0 0 8px;
+}
+.card ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+.card .src {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: #7aa2f7;
+  word-break: break-all;
+}
+h3 {
+  margin: 18px 0 6px;
+  font-size: 14px;
+}
+.launch {
+  margin-top: 16px;
+}

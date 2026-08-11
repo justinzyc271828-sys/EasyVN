@@ -1,0 +1,19 @@
+# NScripter generic engine recipe.
+# Detection signature: nscript.dat / arc.nsa / 0.txt.
+id: engine-nscripter
+kind: engine
+title: NScripter 通用
+match:
+  engine: nscripter
+backend: onscripter
+saves:
+  - savedata
+hooks:
+  texthooker: none
+known_issues: []
+notes: >-
+  优先使用原生后端 ONScripter-EN(跨平台,含 macOS);资源不合规或需原版行为时回退 Wine。
+  与所有原生后端一样,只适用于用户合法持有的拷贝,不涉及 DRM 绕过。
+sources:
+  - https://github.com/umineko-project/onscripter-en
+status: untested

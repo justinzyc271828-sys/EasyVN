@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://easyvn.dev/schema/recipe.schema.json",
+  "title": "EasyVN Recipe",
+  "description": "Per-game / per-engine / template environment configuration. The authoritative validation lives in easyvn-core (crates/easyvn-core/tests/recipes_valid.rs); this schema is for editor assistance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "title", "backend", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "kind": { "enum": ["engine", "game", "template"] },
+    "title": { "type": "string", "minLength": 1 },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "enum": ["kirikiri", "reallive", "nscripter", "siglus", "yu-ris", "catsystem2", "artemis", "renpy", "unity", "ethornell", "unknown"]
+        },
+        "exe": { "type": "string", "description": "Main executable file name, e.g. hamidashi_cn.exe" },
+        "vndb": { "type": "string", "pattern": "^v\\d+$" }
+      }
+    },
+    "backend": { "enum": ["wine", "utm-x86", "win11-arm-vm", "krkrsdl2", "onscripter"] },
+    "wine": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arch": { "enum": ["win32", "win64"] },
+        "windows": { "type": "string", "default": "win10" },
+        "locale": { "type": "string", "description": "e.g. ja-JP" },
+        "winetricks": { "type": "array", "items": { "type": "string" } },
+        "dll_overrides": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "e.g. quartz: native,builtin"
+        },
+        "env": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "vm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["os"],
+      "properties": {
+        "os": { "type": "string", "description": "e.g. winxp-x86, win98-x86, win11-arm" },
+        "ram_mb": { "type": "integer", "minimum": 64 }
+      }
+    },
+    "saves": { "type": "array", "items": { "type": "string" } },
+    "hooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "texthooker": { "enum": ["agent", "lunahook", "textractor", "none"] }
+      }
+    },
+    "known_issues": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" },
+    "sources": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "status": { "enum": ["untested", "community-reported", "tested"] }
+  }
+}
