@@ -8,6 +8,7 @@ mod detect;
 mod engine;
 mod recipe;
 mod resolve;
+mod wine;
 
 pub use backend::Backend;
 pub use detect::{detect, Confidence, Detection};
@@ -17,3 +18,4 @@ pub use recipe::{
     WineConfig,
 };
 pub use resolve::{resolve, Resolution, ResolutionSource};
+pub use wine::{WinePlan, WineStep};
